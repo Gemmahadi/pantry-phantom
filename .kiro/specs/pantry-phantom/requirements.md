@@ -1,150 +1,94 @@
 # Requirements — Pantry Phantom
 
-> Spec for the Kiroween 2026 entry (Costume Contest). Written in EARS notation,
-> the format Kiro specs use for acceptance criteria.
+> Spec Kiroween 2026 (Costume Contest). Proyek baru, dibangun 30 Nov – 4 Des 2026.
+> Status: DRAFT v1 (30 Nov 00:10 WIB) — ditulis sebelum implementasi; diupdate bila implementasi menyimpang.
 
-## Introduction
+## 1. Ringkasan
+Pantry Phantom adalah aplikasi web statis pencari resep masakan Indonesia berdasarkan
+bahan yang sudah ada di dapur pengguna. Pengguna memasukkan bahan yang dimiliki,
+aplikasi mencocokkan resep yang bisa dibuat, diurutkan dari kecocokan tertinggi,
+dan menunjukkan bahan yang masih kurang beserta daftar belanjanya.
 
-Pantry Phantom is a free, no-sign-up web app that answers one question:
-**"What can I cook tonight with the food I already have?"** The user stocks a
-virtual pantry, and the app matches 24 real, cookable, Halloween-named recipes
-against it, showing a match percentage and exactly which ingredients are missing.
-The UI is a polished Halloween "haunted kitchen" (dark purple, pumpkin orange,
-floating ghosts). The app is fully static — no backend, no build step, no tracking —
-and works offline once loaded.
+## 2. Pengguna sasaran
+- Orang Indonesia yang bingung mau masak apa dari bahan yang ada di rumah.
+- Juri Kiroween (membuka dari HP, menilai UI + fungsi + kedalaman pemakaian Kiro).
 
-## Glossary
+## 3. Persyaratan fungsional
 
-- **Pantry**: the set of ingredient keys the user says they have, stored in `localStorage`.
-- **Match %**: `have / total ingredients × 100` for a recipe against the pantry.
-- **Fully cookable**: a recipe with match % = 100.
-- **Missing ingredient**: a recipe ingredient whose key is not in the pantry.
+### R1. Input bahan
+- R1.1 Pengguna bisa mengetik bahan bebas (teks + tombol/Enter).
+- R1.2 Chip cepat bahan dapur Indonesia, dikelompokkan per kategori: sayur, protein,
+  bumbu, karbo. Klik chip = tambah/hapus bahan.
+- R1.3 Bahan yang dipilih tampil sebagai chip yang bisa dihapus satu per satu dan
+  dibersihkan sekaligus ("Hapus semua").
+- R1.4 Duplikat bahan tidak mungkin (normalisasi nama sebelum disimpan).
 
-## Requirements
+### R2. Pencocokan resep (inti)
+- R2.1 Setiap resep punya daftar bahan; tiap bahan bertanda `essential` (wajib) atau
+  pelengkap.
+- R2.2 Skor kecocokan = bahan essential yang dimiliki / total bahan essential × 100%,
+  dibulatkan. Resep tanpa bahan essential memakai semua bahan sebagai penyebut.
+- R2.3 Pencocokan nama bahan toleran: normalisasi huruf kecil + spasi; cocok bila
+  sama persis ATAU salah satu mengandung yang lain (substring, min. 3 karakter),
+  plus peta alias kecil (mis. "nasi" → "nasi putih").
+- R2.4 Urutan hasil: skor tertinggi dulu; seri → bahan kurang paling sedikit;
+  seri lagi → waktu masak tersingkat.
+- R2.5 Resep skor 100% mendapat label "Bisa dibuat sekarang".
 
-### Requirement 1 — Pantry management
+### R3. Tampilan resep
+- R3.1 Kartu hasil menampilkan: nama, skor %, waktu, porsi, kesulitan, tag pedas/
+  vegetarian, bahan dimiliki vs kurang (kurang yang essential ditandai jelas).
+- R3.2 Detail resep (modal): bahan lengkap dengan takaran, langkah bernomor,
+  waktu, porsi, kesulitan.
+- R3.3 Tanpa bahan yang dipilih, aplikasi menampilkan semua resep + ajakan
+  memasukkan bahan (bukan halaman kosong).
 
-**User Story:** As a home cook, I want to record what is in my kitchen, so the
-app can match recipes against food I actually have.
+### R4. Filter
+- R4.1 Filter waktu: hanya resep < 30 menit.
+- R4.2 Filter pedas: semua / hanya pedas / tanpa pedas.
+- R4.3 Filter vegetarian saja.
+- R4.4 Filter "Favorit saja".
+- R4.5 Filter kombinasi (AND) dan bisa direset sekaligus.
 
-#### Acceptance Criteria
+### R5. Mode "Masak malam ini"
+- R5.1 Satu tombol memilih resep skor tertinggi (seri → waktu tersingkat) dan
+  membuka detailnya.
 
-1. WHEN the user types an ingredient and submits the form, THE SYSTEM SHALL add
-   it to the pantry and persist it in `localStorage`.
-2. WHEN the user types at least 2 characters, THE SYSTEM SHALL suggest matching
-   known ingredients that are not already in the pantry.
-3. WHEN the user taps a quick-add chip, THE SYSTEM SHALL toggle that ingredient
-   in or out of the pantry.
-4. WHEN the user clicks a pantry chip, THE SYSTEM SHALL remove that ingredient
-   from the pantry.
-5. WHEN the user clicks "Clear pantry", THE SYSTEM SHALL empty the pantry.
-6. WHEN the page reloads, THE SYSTEM SHALL restore the pantry from `localStorage`.
+### R6. Daftar belanja
+- R6.1 Dari detail resep, bahan yang kurang bisa ditambahkan ke daftar belanja.
+- R6.2 Daftar belanja tampil di panel sendiri; tiap item bisa dicentang (sudah dibeli)
+  dan dihapus; ada tombol salin daftar dan kosongkan daftar.
+- R6.3 Daftar belanja tersimpan di localStorage.
 
-### Requirement 2 — Recipe matching
+### R7. Favorit
+- R7.1 Tiap resep bisa ditandai favorit (hati); tersimpan di localStorage.
+- R7.2 Favorit tampil di filter "Favorit saja" dan dihitung di header.
 
-**User Story:** As a home cook, I want to see which recipes I can cook with what
-I have, so I do not need an extra shopping trip.
+### R8. Bagikan resep
+- R8.1 Tombol bagikan memakai Web Share API bila tersedia; bila tidak, menyalin
+  teks resep (nama + bahan + langkah ringkas) ke clipboard dengan konfirmasi.
 
-#### Acceptance Criteria
+### R9. Data resep
+- R9.1 Minimal 24 resep Indonesia asli yang umum, dengan bahan + langkah yang
+  BENAR (bukan karangan).
+- R9.2 Setiap resep: id, nama, deskripsi singkat, waktu (menit), porsi,
+  kesulitan (Mudah/Sedang/Sulit), pedas (bool), vegetarian (bool), tag,
+  bahan (nama, takaran, essential, kategori), langkah bernomor (≥4).
+- R9.3 Nama bahan konsisten antar resep (satu ejaan per bahan).
 
-1. WHEN the pantry changes, THE SYSTEM SHALL recompute the match % of every recipe.
-2. WHEN a recipe's match % is 100, THE SYSTEM SHALL display it with a green
-   "100% match" badge and the text "you have everything!".
-3. WHEN a recipe's match % is below 100, THE SYSTEM SHALL list the missing
-   ingredients by name (first 3, then an ellipsis).
-4. WHEN the pantry is empty, THE SYSTEM SHALL still list all recipes (all at 0%
-   match) so the user can browse.
-5. THE SYSTEM SHALL ship with at least 20 real recipes, each with real ingredients,
-   quantities, and numbered steps that produce the dish as named.
+## 4. Persyaratan non-fungsional
+- N1. Web statis murni (HTML/CSS/JS, tanpa build step, tanpa backend) — bisa
+  di-host di hosting statis mana pun.
+- N2. Responsif HP (lebar 360px harus nyaman dipakai; juri umumnya membuka dari HP).
+- N3. Bahasa antarmuka: Indonesia; nama aplikasi + tagline Inggris di header.
+- N4. Tema Halloween elegan: gelap, aksen labu/oranye, hantu halus — polished dan
+  memorable, fungsi tetap nomor satu. Tanpa placeholder/lorem ipsum.
+- N5. Semua tombol berfungsi; tidak ada tautan mati.
+- N6. localStorage dipakai hanya untuk favorit + daftar belanja (bukan untuk
+  menyimpan resep).
+- N7. Aksesibilitas dasar: tombol berlabel jelas, kontras teks memadai,
+  bisa dipakai dengan keyboard untuk input utama.
 
-### Requirement 3 — Discovery: search, filter, sort
-
-**User Story:** As a home cook, I want to narrow recipes by diet, time, and taste,
-so I find tonight's dinner fast.
-
-#### Acceptance Criteria
-
-1. WHEN the user types in the search box, THE SYSTEM SHALL filter recipes by name,
-   tagline, or ingredient, live.
-2. WHEN the user selects a diet (Vegetarian / Vegan / Gluten-free), THE SYSTEM
-   SHALL show only recipes tagged with that diet.
-3. WHEN the user moves the max-time slider, THE SYSTEM SHALL show only recipes
-   whose cooking time is at or below the selected value.
-4. WHEN the user enables "Spooky only", THE SYSTEM SHALL show only Halloween-themed recipes.
-5. WHEN the user enables "Favorites only", THE SYSTEM SHALL show only favourited recipes.
-6. WHEN the user changes the sort control, THE SYSTEM SHALL order recipes by best
-   match, quickest first, or name A–Z.
-7. WHEN no recipe matches the active filters, THE SYSTEM SHALL show an empty state
-   with a "Clear all filters" action.
-
-### Requirement 4 — Recipe detail
-
-**User Story:** As a home cook, I want the full recipe before I start cooking,
-so I know the steps and what I still need.
-
-#### Acceptance Criteria
-
-1. WHEN the user opens a recipe, THE SYSTEM SHALL show its name, tagline, time,
-   difficulty, servings, match %, and full ingredient list with quantities.
-2. WHEN an ingredient is in the pantry, THE SYSTEM SHALL mark it with a green
-   check; WHEN it is missing, THE SYSTEM SHALL mark it with a gold circle.
-3. WHEN the user opens a recipe, THE SYSTEM SHALL show its preparation steps in order.
-4. WHEN the user presses Escape or the close button or the backdrop, THE SYSTEM
-   SHALL close the recipe detail.
-
-### Requirement 5 — Shopping list
-
-**User Story:** As a home cook, I want missing ingredients collected in one list,
-so my next shop is a single trip.
-
-#### Acceptance Criteria
-
-1. WHEN the user clicks "Add missing to shopping list" in a recipe, THE SYSTEM
-   SHALL add each missing ingredient (with quantity) to the shopping list, without duplicates.
-2. WHEN a recipe has no missing ingredients, THE SYSTEM SHALL disable that button.
-3. WHEN the user checks an item, THE SYSTEM SHALL mark it done (struck through)
-   and persist that state.
-4. WHEN the user clicks "Copy list", THE SYSTEM SHALL copy the plain-text list
-   to the clipboard.
-5. WHEN the user clicks "Clear list", THE SYSTEM SHALL empty the shopping list.
-6. WHEN the page reloads, THE SYSTEM SHALL restore the shopping list from `localStorage`.
-
-### Requirement 6 — Favorites and random pick
-
-**User Story:** As a returning cook, I want to save favourites and get a surprise
-pick, so dinner decisions are easy.
-
-#### Acceptance Criteria
-
-1. WHEN the user toggles a recipe's heart, THE SYSTEM SHALL persist the favourite
-   in `localStorage` and update the heart state everywhere.
-2. WHEN the user clicks "Summon a recipe", THE SYSTEM SHALL open a random recipe,
-   preferring recipes with a match of 60% or higher when any exist.
-
-### Requirement 7 — Halloween presentation (Costume Contest)
-
-**User Story:** As a Kiroween judge, I want the app to look unmistakably Halloween,
-so the Costume Contest theme is visible in every screen.
-
-#### Acceptance Criteria
-
-1. THE SYSTEM SHALL use a dark haunted-kitchen palette (deep purple background,
-   pumpkin-orange accents, gold highlights) on every screen.
-2. THE SYSTEM SHALL give every recipe a Halloween name while keeping its ingredients
-   and steps real and cookable.
-3. THE SYSTEM SHALL include floating ghost/pumpkin decorations that do not interfere
-   with content or clicks.
-4. THE SYSTEM SHALL remain fully usable on a 360 px wide phone screen.
-
-### Requirement 8 — Static, private, offline
-
-**User Story:** As a user, I want the app to work without an account or server,
-so my pantry data never leaves my device.
-
-#### Acceptance Criteria
-
-1. THE SYSTEM SHALL run as static files (`index.html` + CSS + JS) with no build
-   step and no server-side code.
-2. THE SYSTEM SHALL send no pantry, favourite, or shopping data to any server.
-3. THE SYSTEM SHALL work with no network after first load, except for the optional
-   Google Fonts stylesheet (system-font fallback applies when it is unavailable).
+## 5. Di luar cakupan (v1)
+- Akun/login, sinkronisasi cloud, pencarian resep dari internet, upload foto bahan,
+  penghitung nutrisi, multi-bahasa.

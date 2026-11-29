@@ -1,93 +1,101 @@
-# Kiroween 2026 — Submission package: Pantry Phantom
+# Kiroween 2026 — Paket submission: Pantry Phantom
 
-> For the parent/coordinator: everything needed to file the Devpost submission.
-> Nothing here is submitted yet — all Devpost/GitHub/YouTube steps are BLOCKED
-> (need parent/Adi, see BLOCKED.md).
+> Untuk robo/koordinator: semua yang dibutuhkan untuk mengisi form Devpost.
+> Belum ada yang di-submit — langkah GitHub/YouTube/Devpost adalah tugas
+> robo/Adi (lihat STATUS.md).
 
 ## Hackathon
 
 - **Event:** Kiroween 2026 — https://kiroween.devpost.com/
-- **Category:** Costume Contest (any application + polished, unforgettable Halloween UI)
-- **Deadline:** Friday, 4 Dec 2026, 2:00 PM PT (= Sat 5 Dec 2026, 05:00 WIB)
-- **Prize pool:** $100,000 (1st $30,000, 2nd $20,000, 3rd $10,000, 4 categories
-  @ $5,000 + bonuses). Entry is free.
-- **Eligibility:** Indonesia is NOT on the excluded-countries list. New projects
-  only (built 30 Oct – 4 Dec 2026). Team up to 3; this entry is solo (Adi / GEMMA WORKS).
+- **Kategori:** Costume Contest (aplikasi apa saja + UI Halloween yang polished dan unforgettable)
+- **Deadline:** Jumat, 4 Des 2026, 14:00 PT (= Sabtu 5 Des 2026, 05:00 WIB)
+- **Hadiah:** $100.000+ (1st $30.000, 2nd $20.000, 3rd $10.000). Pendaftaran gratis.
+- **Eligibilitas:** Indonesia TIDAK ada di daftar negara yang dikecualikan.
+  Proyek baru (dibangun 30 Okt – 4 Des 2026). Tim solo (Adi / GEMMA WORKS).
+  Ide Pantry Phantom dari 18 Nov 2026, belum pernah dibangun sebelum 30 Okt —
+  tetap eligible sebagai proyek baru.
 
-## Project
+## Proyek
 
-- **Name:** Pantry Phantom
-- **Tagline:** "What can I cook tonight with the food I already have?"
-- **What it is:** A free, no-sign-up web app that matches 24 real, Halloween-named
-  recipes against the ingredients in your kitchen. Match %, missing ingredients,
-  shopping list, favourites, filters, random "Summon a recipe". Fully static,
-  works offline, nothing leaves the browser.
-- **Live URL:** _(to be filled after deploy — GitHub Pages recommended)_
-- **Public GitHub repo:** _(to be created by parent — repo contents are ready in
-  this folder; suggested name: `pantry-phantom`)_
-- **Demo video:** `dev/demo/pantry-phantom-demo.mp4` (< 3 min) — to be uploaded to
-  YouTube by parent/Adi (public), then the URL goes here.
-- **License:** MIT (LICENSE file in repo root; visible in repo About section).
+- **Nama:** Pantry Phantom
+- **Tagline:** "Find recipes from what's in your kitchen." / "Mau masak apa malam ini dari bahan yang sudah ada di dapur?"
+- **Apa itu:** Aplikasi web gratis tanpa daftar yang mencocokkan 26 resep
+  asli Indonesia dengan bahan di dapur pengguna. Persen kecocokan, bahan
+  yang kurang, daftar belanja, favorit, filter, mode "Masak malam ini",
+  dan "Panggil resep". Sepenuhnya statis, bekerja offline, tidak ada yang
+  keluar dari browser.
+- **URL live:** _(diisi sesudah deploy — target https://gemmaworks.web.id/pantry-phantom/)_
+- **Repo GitHub publik:** _(dibuat oleh robo — isi repo sudah siap di folder ini; nama yang disarankan: `pantry-phantom`)_
+- **Video demo:** `dev/demo/pantry-phantom-demo.mp4` (43,6 dtk, < 3 menit) —
+  di-upload ke YouTube oleh robo/Adi (publik), lalu URL-nya masuk ke sini.
+- **Lisensi:** MIT (file LICENSE di root repo; tampilkan di bagian About repo).
 
-## Devpost fields (draft text)
+## Isian Devpost (draf)
 
-### Elevator pitch (short description)
+### Elevator pitch (deskripsi singkat)
 
-Pantry Phantom is a Halloween web app that ends the 6pm "what's for dinner?"
-panic: tell it what's in your kitchen and it shows which of 24 real recipes
-you can cook right now, how close you are on the rest, and what to buy. No
-account, no tracking, no wasted food — just a friendly ghost in a haunted kitchen.
+Pantry Phantom mengakhiri kebingungan jam 6 sore "masak apa malam ini?":
+beri tahu ia isi dapurmu dan ia menunjukkan resep mana dari 26 resep
+Indonesia asli yang bisa kamu masak sekarang, seberapa dekat kamu dengan
+resep lainnya, dan apa yang perlu dibeli. Tanpa akun, tanpa pelacakan,
+tanpa bahan terbuang — hanya hantu ramah di dapur berhantu.
 
-### What it does (long description)
+### What it does (deskripsi panjang)
 
-Open Pantry Phantom and stock your virtual pantry — type ingredients or tap the
-quick-add chips. Every recipe instantly shows a match percentage: 100% matches
-glow green ("you have everything!"), the rest list exactly which ingredients
-you're missing. Open any recipe for quantities and step-by-step method, send
-its missing ingredients to a shopping list in one tap, save favourites, filter
-by diet, time, or spookiness, or hit "Summon a recipe" and let the Phantom
-decide dinner. All 24 recipes are real and cookable — Witch's Brew Pumpkin
-Soup, Mummy Dogs, Ghostly Garlic Butter Pasta, Black Cat Brownies — with a
-polished dark Halloween UI, floating ghosts, and pumpkin-orange accents.
-Your pantry never leaves your device: it lives in localStorage, there is no
-account and no server.
+Buka Pantry Phantom dan isi dapur virtualmu — ketik bahan atau ketuk chip
+cepat per kategori. Setiap resep langsung menampilkan persen kecocokan:
+resep 100% menyala hijau ("kamu punya semuanya!"), sisanya mencantumkan
+tepat bahan apa yang masih kurang. Buka resep mana pun untuk takaran dan
+langkah demi langkah, kirim bahan yang kurang ke daftar belanja dalam satu
+ketuk, simpan favorit, filter berdasarkan pedas, waktu, atau vegetarian,
+atau tekan "Masak malam ini" dan biarkan Phantom memutuskan makan malam.
+Ke-26 resep semuanya asli dan bisa dimasak — Nasi Goreng, Soto Ayam, Rawon,
+Sayur Lodeh, Rendang, Gado-Gado — dengan UI Halloween gelap yang polished,
+hantu melayang, dan aksen labu oranye. Dapurmu tidak pernah meninggalkan
+perangkatmu: tersimpan di localStorage, tanpa akun dan tanpa server.
 
-### How we built it (Kiro write-up — use KIRO_USAGE.md as source)
+### How we built it (write-up Kiro — pakai KIRO_USAGE.md sebagai sumber)
 
-Built spec-first with Kiro: requirements in EARS notation, a design doc, and a
-trackable task list under `.kiro/specs/pantry-phantom/`; steering files
-(product/tech/structure) in `.kiro/steering/`; and two v1-schema agent hooks in
-`.kiro/hooks/` (syntax check + recipe validation on save). Kiro CLI 3.4.0 was
-installed and verified on Linux. See KIRO_USAGE.md for the full honest account,
-including the one step that still needs the owner: a browser sign-in to
-activate the interactive Kiro agent session.
+Dibangun spec-first dengan Kiro: requirements, design doc, dan daftar tugas
+yang bisa dilacak di `.kiro/specs/pantry-phantom/`; steering files
+(product/tech/structure) di `.kiro/steering/`; dan dua agent hook skema v1 di
+`.kiro/hooks/` (cek sintaks + validasi resep saat disimpan). Kiro CLI 3.4.0
+terpasang dan terverifikasi di Linux; pemilik proyek login ke Kiro via Google
+dan menebus 4.000 kredit Kiroween pada 30 Nov 2026. Lihat KIRO_USAGE.md
+untuk catatan jujur yang lengkap, termasuk satu langkah yang masih tersisa:
+login `kiro-cli` untuk mengaktifkan sesi agen interaktif di repo.
 
 ### Challenges we ran into
 
-- The Kiro CLI needs a browser OAuth sign-in (AWS Builder ID) that the headless
-  build environment couldn't perform — so the spec/steering/hook artefacts were
-  authored in Kiro's documented formats and validated by hand instead.
-- The VM's Chromium kept crashing on Playwright's default launch flags
-  (SIGTRAP) — worked around with a manually launched Chrome + CDP connection.
-- A real bug caught by verification: `info.ingredients.length` in the recipe
-  modal (the match object has no `ingredients` field) — fixed before shipping.
+- Build pertama (18 Nov) mentok di login Kiro: CLI butuh OAuth browser
+  (AWS Builder ID) yang tidak bisa dilakukan lingkungan build headless —
+  artefak spec/steering/hook ditulis mengikuti format resmi Kiro yang
+  terdokumentasi dan divalidasi manual. Login + redeem kredit akhirnya
+  dilakukan pemilik sendiri pada 30 Nov 2026.
+- Chromium di VM ini crash dengan flag launch default Playwright (SIGTRAP)
+  — diatasi dengan meluncurkan Chrome manual + koneksi CDP.
+- Bug nyata yang tertangkap verifikasi 30 Nov: TDZ `const pantry` di
+  `matchInfo()` (variabel lokal menutupi variabel global) — diperbaiki
+  sebelum rilis; uji browser sesudahnya 14/14 lolos, 0 JS error.
+- Screenshot HP sempat kosong pada pengambilan pertama (resize viewport
+  + smooth-scroll yang masih berjalan) — diatasi dengan mematikan
+  smooth-scroll dan jeda lebih panjang; render HP terverifikasi baik.
 
 ### What's next
 
-- Optional: sign in to Kiro and re-run the spec tasks through the live agent.
-- More recipes (seasonal sets), share-a-pantry via link, metric/imperial toggle.
+- Opsional: login `kiro-cli` dan jalankan ulang tugas spec lewat agen live.
+- Lebih banyak resep (set musiman), bagikan dapur lewat tautan, toggle metrik/imperial.
 
-## Submission checklist
+## Checklist submission
 
-- [x] Working app, verified in a real browser (Playwright, 0 page errors)
-- [x] Public GitHub repo ready (contents in this folder; MIT license)
-- [x] `/.kiro` directory at repo root with specs, steering, hooks (NOT in .gitignore)
-- [x] Demo video < 3 min recorded (`dev/demo/pantry-phantom-demo.mp4`)
-- [x] Screenshots (`dev/screenshots/`)
-- [x] Honest Kiro usage write-up (`KIRO_USAGE.md`)
-- [x] Blog draft (`BLOG_DRAFT.md`) + social draft (`SOCIAL_DRAFT.md`) — bonus prizes
-- [ ] Push repo to public GitHub — BLOCKED (parent)
-- [ ] Deploy live URL (GitHub Pages) — BLOCKED (parent)
-- [ ] Upload demo video to YouTube (public) — BLOCKED (Adi/parent)
-- [ ] Create Kiro account + request 4,000 free credits by 1 Dec 2026 12:00 PM PT — OPTIONAL, BLOCKED (Adi)
-- [ ] Submit on Devpost before 4 Dec 2026 2:00 PM PT — BLOCKED (parent)
+- [x] Aplikasi berfungsi, terverifikasi di browser asli (Playwright, 0 page error)
+- [x] Isi repo GitHub publik siap (folder ini; lisensi MIT)
+- [x] Direktori `/.kiro` di root repo berisi specs, steering, hooks (TIDAK di .gitignore)
+- [x] Video demo < 3 menit direkam (`dev/demo/pantry-phantom-demo.mp4`, 43,6 dtk)
+- [x] Screenshot (`shots/`)
+- [x] Write-up jujur pemakaian Kiro (`KIRO_USAGE.md`)
+- [x] Akun Kiro pemilik + 4.000 kredit Kiroween aktif (0/4000 terpakai, 30 Nov 2026)
+- [ ] Push repo ke GitHub publik — tugas robo
+- [ ] Deploy URL live (target https://gemmaworks.web.id/pantry-phantom/) — tugas robo
+- [ ] Upload video demo ke YouTube (publik) — tugas robo/Adi
+- [ ] Submit di Devpost sebelum 4 Des 2026 14:00 PT — tugas robo/Adi

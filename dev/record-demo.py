@@ -1,10 +1,13 @@
 """Record the Pantry Phantom demo video (<3 min) via Playwright video capture over CDP.
-Chrome is launched manually (Playwright's own launch flags SIGTRAP in this VM)."""
+Chrome is launched manually (Playwright's own launch flags SIGTRAP in this VM).
+Output: dev/demo/pantry-phantom-demo.mp4 (direkam ulang 30 Nov 2026 untuk UI
+Bahasa Indonesia + 26 resep Indonesia; video lama dari 18 Nov sudah tidak cocok).
+Jalankan: PYTHONPATH=$HOME/.local/lib/python3.12/site-packages python3 dev/record-demo.py"""
 import time, threading, http.server, functools, subprocess, urllib.request, shutil, os
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8321/"
-ROOT = "/home/hatch/workspace/prize-runs/kiroween"
+ROOT = "/home/hatch/workspace/prize-runs/kiroween-pantry-phantom"
 CHROME = "/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
 
 _handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
@@ -36,13 +39,13 @@ try:
         pg = ctx.new_page()
         pg.goto(BASE, wait_until="networkidle")
         pause(3)                                        # hero
-        pg.click("#demo-pantry")                        # stock demo pantry
+        pg.click("#demo-pantry")                        # isi dapur demo
         pause(2)
         pg.evaluate("document.querySelector('#recipes').scrollIntoView()")
-        pause(3)                                        # recipe grid, matched
+        pause(3)                                        # grid resep, sudah cocok
         pg.evaluate("window.scrollBy(0, 500)")
         pause(2)
-        # open a recipe with missing ingredients
+        # buka resep yang tidak 100% (untuk alur daftar belanja)
         pg.evaluate("""() => {
           const cards = [...document.querySelectorAll('.card')];
           const c = cards.find(x => !x.querySelector('.match').textContent.includes('100%'));
@@ -54,28 +57,28 @@ try:
           const c = cards.find(x => !x.querySelector('.match').textContent.includes('100%'));
           (c || cards[0]).click();
         }""")
-        pause(3)                                        # modal: ingredients
+        pause(3)                                        # modal: bahan
         pg.evaluate("document.querySelector('.modal-box').scrollTop = 300")
         pause(2)
-        pg.click("#add-missing")                        # missing -> shopping list
+        pg.click("#add-missing")                        # bahan kurang -> daftar belanja
         pause(2)
         pg.click("#modal-close")
         pause(1)
-        # filter: vegetarian, then search pumpkin
-        pg.select_option("#diet", "vegetarian")
+        # filter: vegetarian, lalu cari rendang
+        pg.check("#veg-only")
         pause(2.5)
-        pg.fill("#search", "pumpkin")
+        pg.fill("#search", "rendang")
         pause(2.5)
         pg.fill("#search", "")
-        pg.select_option("#diet", "")
+        pg.uncheck("#veg-only")
         pause(1)
-        pg.click("#summon")                             # summon a recipe
+        pg.click("#cook-tonight")                       # masak malam ini
         pause(3)
         pg.click("#modal-close")
         pause(1)
-        pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")  # shopping list
+        pg.evaluate("window.scrollTo(0, document.body.scrollHeight)")  # daftar belanja
         pause(3)
-        pg.evaluate("window.scrollTo(0, 0)")            # back to hero
+        pg.evaluate("window.scrollTo(0, 0)")            # kembali ke hero
         pause(2)
         pg.close()
         ctx.close()

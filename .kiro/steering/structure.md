@@ -1,46 +1,37 @@
-# Structure — Pantry Phantom
+# Structure Steering — Pantry Phantom
 
+## Tata letak repo
 ```
-pantry-phantom/                 # repo root (this directory)
-├── index.html                  # App shell: hero, pantry, recipes, shopping, modal
-├── styles.css                  # Haunted-kitchen theme (CSS variables, responsive)
-├── recipes.js                  # Recipe data: RECIPES, PANTRY_AISLES, INGREDIENT_LABELS
-├── app.js                      # State, matching, rendering, events
-├── scripts/
-│   └── validate-recipes.js     # Data-integrity checks (run by hook + CI)
+pantry-phantom/
+├── index.html                  # satu-satunya halaman
+├── style.css                   # seluruh gaya
+├── app.js                      # seluruh logika aplikasi
+├── data/
+│   └── recipes.js              # const RECIPES (26 resep) — SATU-SATUNYA sumber data resep
 ├── .kiro/
-│   ├── specs/
-│   │   └── pantry-phantom/
-│   │       ├── requirements.md # EARS requirements
-│   │       ├── design.md       # Architecture + decisions
-│   │       └── tasks.md        # Implementation plan + verification log
+│   ├── specs/pantry-phantom/
+│   │   ├── requirements.md     # apa yang dibangun
+│   │   ├── design.md           # bagaimana dibangun
+│   │   └── tasks.md            # daftar tugas + status
 │   ├── steering/
-│   │   ├── product.md          # What the app is and who it is for
-│   │   ├── tech.md             # Stack, conventions, commands
-│   │   └── structure.md        # This file
-│   ├── hooks/
-│   │   ├── syntax-check-on-save.json
-│   │   └── validate-on-save.json
-│   └── settings/
-│       └── mcp.json            # No MCP servers configured
-├── dev/                        # Dev-only, not part of the shipped app
-│   ├── test-app.py             # Playwright e2e test (CDP)
-│   ├── screenshots/            # Verified screenshots
-│   └── demo/                   # Demo video (< 3 min)
-├── README.md
-├── KIRO_USAGE.md               # Honest write-up of how Kiro was used
-├── SUBMISSION.md               # Devpost submission package
-├── BLOG_DRAFT.md               # Draft blog post (Bonus Blog Prize)
-├── SOCIAL_DRAFT.md             # Draft social post (Social Blitz)
-├── BLOCKED.md                  # What still needs Adi / parent
-├── LICENSE                     # MIT
-└── .gitignore                  # MUST NOT contain .kiro (Kiroween rule)
+│   │   ├── product.md          # aturan produk
+│   │   ├── tech.md             # aturan teknologi
+│   │   └── structure.md        # file ini
+│   └── hooks/
+│       └── recipes-validation.json   # validasi data resep saat file berubah
+├── LICENSE                     # MIT (wajib Devpost)
+├── README.md                   # cara jalan + cara submit
+├── KIRO-USAGE.md               # write-up pemakaian Kiro (jujur)
+├── STATUS.md                   # progres + hasil tes + sisa tugas
+└── shots/                      # screenshot verifikasi (bukan bagian deploy)
 ```
 
-## Naming
-
-- Recipe ids: kebab-case, unique (`witchs-brew-pumpkin-soup`).
-- Ingredient keys: lowercase, singular-ish canonical names (`pumpkin puree`).
-- `localStorage` keys: `pp-` prefixed.
-- CSS classes: semantic, kebab-case (`.card`, `.match`, `.pct-full`).
-- Hook files: kebab-case, one hook file per concern, v1 JSON schema.
+## Aturan struktur
+1. **`.kiro/` WAJIB ada di root dan ikut ke repo GitHub** (jangan masuk
+   `.gitignore`). Tanpa direktori ini, entri bisa didiskualifikasi.
+2. **Tidak ada file hasil build.** Repo hanya berisi file sumber.
+3. **Screenshot verifikasi di `shots/`** — bukan bagian aplikasi; boleh
+   di-exclude saat deploy bila perlu, tapi tidak wajib.
+4. **Satu bahasa per file.** Komentar kode dan dokumen dalam Bahasa Indonesia
+   (istilah teknis boleh Inggris). Antarmuka aplikasi Bahasa Indonesia.
+5. **Nama file huruf kecil, pemisah `-`.** Tidak ada spasi di nama file.

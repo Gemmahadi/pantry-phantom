@@ -1,36 +1,30 @@
-# Product — Pantry Phantom
+# Product Steering — Pantry Phantom
 
-## What it is
+## Produk
+Pantry Phantom: "Ada bahan apa di dapur? Ini yang bisa kamu masak."
+Aplikasi web gratis, tanpa akun, tanpa backend. Pengguna Indonesia, berbahasa
+Indonesia, membuka dari HP.
 
-Pantry Phantom answers: **"What can I cook tonight with the food I already have?"**
+## Prinsip produk
+1. **Kejujuran skor.** Persentase kecocokan dihitung dari bahan WAJIB saja.
+   Jangan pernah menampilkan 100% untuk resep yang bahannya masih banyak kurang.
+2. **Fungsi dulu, dekorasi kemudian.** Tema Halloween harus membuat aplikasi
+   berkesan, bukan menghalangi: kontras tetap terbaca, tombol tetap besar,
+   tidak ada animasi yang memperlambat.
+3. **Tanpa karangan.** Setiap resep adalah masakan Indonesia nyata dengan bahan
+   dan langkah yang benar. Kalau ragu, buang bahan/langkah itu — jangan mengarang.
+4. **Tanpa akun, tanpa jejak.** Tidak ada login, tidak ada pelacakan. Favorit
+   dan daftar belanja hanya di perangkat pengguna (localStorage).
+5. **Satu halaman, semua jalan.** Tidak ada tautan mati, tidak ada placeholder,
+   tidak ada "segera hadir".
 
-A home cook opens the app, taps the ingredients already in their kitchen, and
-immediately sees which of 24 real recipes they can cook — with a match
-percentage and the exact missing ingredients for each one. Fully cookable
-recipes glow green. Missing items go to a shopping list in one tap.
+## Audiens
+- Pengguna: siapa saja yang buka kulkas/dapur dan bingung mau masak apa.
+- Juri Kiroween: menilai dampak, implementasi Kiro, desain, inovasi, presentasi.
+  Karena itu: UI harus polished, spec Kiro harus nyata, dan write-up pemakaian
+  Kiro harus jujur.
 
-## Who it is for
-
-- Home cooks who hate wasting food and hate extra shopping trips.
-- Anyone staring into a half-full fridge at 6pm wondering what dinner is.
-- Halloween lovers (Kiroween 2026, Costume Contest): every recipe wears a
-  spooky costume — Witch's Brew Pumpkin Soup, Mummy Dogs, Black Cat Brownies —
-  but the recipes underneath are real and cookable.
-
-## Goals
-
-1. **Useful first, spooky second.** The Halloween theme must never get in the
-   way of finding dinner. If a design choice trades usability for theme, usability wins.
-2. **Zero friction.** No account, no sign-up, no tracking, no ads. Open the page
-   and cook.
-3. **Honest matching.** The match % is a plain count of ingredients on hand —
-   no hidden scoring, no sponsored recipes.
-4. **Private by design.** Pantry, favourites, and shopping list live only in the
-   user's browser (`localStorage`). Nothing is sent anywhere.
-
-## Non-goals
-
-- No user accounts, cloud sync, or social features.
-- No AI-generated recipes — all 24 recipes are hand-written and real.
-- No backend or database. The app is static files.
-- No monetisation in the hackathon build.
+## Yang TIDAK dilakukan
+- Tidak memakai AI/ML (pencocokan berbasis aturan — transparan dan teruji).
+- Tidak mengambil resep dari internet saat runtime (data statis, terkurasi).
+- Tidak meminta data pribadi apa pun.
