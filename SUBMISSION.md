@@ -26,8 +26,7 @@
   keluar dari browser.
 - **URL live:** https://gemmaworks.web.id/pantry-phantom/ (live, 30 Nov 00:23 WIB, HTTP 200)
 - **Repo GitHub publik:** https://github.com/Gemmahadi/pantry-phantom (publik, MIT, commit 7748dee)
-- **Video demo:** `dev/demo/pantry-phantom-demo.mp4` (43,6 dtk, < 3 menit) —
-  di-upload ke YouTube oleh robo/Adi (publik), lalu URL-nya masuk ke sini.
+- **Video demo:** https://youtu.be/3s_1dHkek6k (43,6 dtk, publik, channel Gemma Hadi, upload 30 Nov 00:28 WIB — tanpa 2SV)
 - **Lisensi:** MIT (file LICENSE di root repo; tampilkan di bagian About repo).
 
 ## Isian Devpost (draf)
@@ -97,5 +96,5 @@ login `kiro-cli` untuk mengaktifkan sesi agen interaktif di repo.
 - [x] Akun Kiro pemilik + 4.000 kredit Kiroween aktif (0/4000 terpakai, 30 Nov 2026)
 - [x] Push repo ke GitHub publik — selesai 30 Nov 00:22 WIB (https://github.com/Gemmahadi/pantry-phantom, commit 7748dee)
 - [x] Deploy URL live — selesai 30 Nov 00:23 WIB (https://gemmaworks.web.id/pantry-phantom/, HTTP 200)
-- [ ] Upload video demo ke YouTube (publik) — tugas robo/Adi
+- [x] Upload video demo ke YouTube (publik) — selesai 30 Nov 00:28 WIB: https://youtu.be/3s_1dHkek6k
 - [ ] Submit di Devpost sebelum 4 Des 2026 14:00 PT — tugas robo/Adi
