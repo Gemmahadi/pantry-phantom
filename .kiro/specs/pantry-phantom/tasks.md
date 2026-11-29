@@ -35,7 +35,9 @@
 - [x] 13. Tulis `STATUS.md` (progres, hasil tes, screenshot, sisa tugas robo/Adi)
 
 ## Fase 4 — Serah terima (tugas robo/Adi, BUKAN koordinator ini)
-- [ ] 14. Push repo GitHub publik (pastikan `/.kiro` ikut, jangan di-gitignore)
+- [x] 14. Push repo GitHub publik (pastikan `/.kiro` ikut, jangan di-gitignore)
+      — diverifikasi 29 Nov 2026: https://github.com/Gemmahadi/pantry-phantom
+      publik, branch `main`, 9 file `.kiro/` ter-track, `.gitignore` tidak memuat `.kiro/`.
 - [ ] 15. Deploy live ke https://gemmaworks.web.id/pantry-phantom/
 - [ ] 16. Video demo < 3 menit (YouTube publik) — video SUDAH direkam
       (`dev/demo/pantry-phantom-demo.mp4`, 43,6 dtk); tinggal upload
