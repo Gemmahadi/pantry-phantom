@@ -24,8 +24,8 @@
   yang kurang, daftar belanja, favorit, filter, mode "Masak malam ini",
   dan "Panggil resep". Sepenuhnya statis, bekerja offline, tidak ada yang
   keluar dari browser.
-- **URL live:** _(diisi sesudah deploy — target https://gemmaworks.web.id/pantry-phantom/)_
-- **Repo GitHub publik:** _(dibuat oleh robo — isi repo sudah siap di folder ini; nama yang disarankan: `pantry-phantom`)_
+- **URL live:** https://gemmaworks.web.id/pantry-phantom/ (live, 30 Nov 00:23 WIB, HTTP 200)
+- **Repo GitHub publik:** https://github.com/Gemmahadi/pantry-phantom (publik, MIT, commit 7748dee)
 - **Video demo:** `dev/demo/pantry-phantom-demo.mp4` (43,6 dtk, < 3 menit) —
   di-upload ke YouTube oleh robo/Adi (publik), lalu URL-nya masuk ke sini.
 - **Lisensi:** MIT (file LICENSE di root repo; tampilkan di bagian About repo).
@@ -95,7 +95,7 @@ login `kiro-cli` untuk mengaktifkan sesi agen interaktif di repo.
 - [x] Screenshot (`shots/`)
 - [x] Write-up jujur pemakaian Kiro (`KIRO_USAGE.md`)
 - [x] Akun Kiro pemilik + 4.000 kredit Kiroween aktif (0/4000 terpakai, 30 Nov 2026)
-- [ ] Push repo ke GitHub publik — tugas robo
-- [ ] Deploy URL live (target https://gemmaworks.web.id/pantry-phantom/) — tugas robo
+- [x] Push repo ke GitHub publik — selesai 30 Nov 00:22 WIB (https://github.com/Gemmahadi/pantry-phantom, commit 7748dee)
+- [x] Deploy URL live — selesai 30 Nov 00:23 WIB (https://gemmaworks.web.id/pantry-phantom/, HTTP 200)
 - [ ] Upload video demo ke YouTube (publik) — tugas robo/Adi
 - [ ] Submit di Devpost sebelum 4 Des 2026 14:00 PT — tugas robo/Adi
