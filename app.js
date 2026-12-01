@@ -209,7 +209,7 @@ function renderRecipes() {
   const scored = sortScored(RECIPES.map(r => ({ r, info: matchInfo(r) }))
     .filter(({ r, info }) => recipeMatchesFilters(r, info)));
   list.innerHTML = "";
-  $("#result-count").textContent = `${scored.length} recipes found`;
+  $("#result-count").textContent = `${scored.length} recipe${scored.length === 1 ? "" : "s"} found`;
   if (scored.length === 0) {
     list.innerHTML = `<div class="empty">
       <div class="ghost-big">👻</div>
@@ -224,7 +224,7 @@ function renderRecipes() {
   const full = RECIPES.filter(r => matchInfo(r).pct === 100).length;
   $("#cookable-count").textContent = pantry.size === 0
     ? "Add ingredients to see what you can cook right now."
-    : `${full} recipes fully cookable with your pantry.`;
+    : `${full} recipe${full === 1 ? "" : "s"} fully cookable with your pantry.`;
 }
 
 // ---------- Recipe modal ----------
@@ -254,7 +254,7 @@ function openRecipe(id) {
   shopBtn.disabled = missing.length === 0;
   shopBtn.textContent = missing.length === 0
     ? "You have everything — happy cooking! 🎃"
-    : `Add ${missing.length} missing ingredients to shopping list`;
+    : `Add ${missing.length} missing ingredient${missing.length === 1 ? "" : "s"} to shopping list`;
   const favBtn = $("#modal-fav");
   favBtn.textContent = favorites.has(recipe.id) ? "♥ Saved to favorites" : "♡ Save to favorites";
   const shareBtn = $("#share-recipe");
