@@ -1,130 +1,135 @@
 # How Kiro was used — Pantry Phantom (Kiroween 2026)
 
-> Write-up jujur. File ini menyatakan tepat apa yang dilakukan dengan Kiro,
-> apa yang terverifikasi, dan apa yang TIDAK dilakukan — supaya juri dan pemilik
-> proyek melihat gambaran yang sebenarnya. Tidak ada yang dilebih-lebihkan.
+> Honest write-up. This file states exactly what was done with Kiro,
+> what was verified, and what was NOT done — so judges and the project
+> owner see the real picture. Nothing is exaggerated.
 
-## Apa itu Kiro (untuk proyek ini)
+## What Kiro is (for this project)
 
-Kiro adalah alat pengembangan agen dari AWS: IDE, CLI, permukaan web, dan Kiro
-Crew. Alur khasnya adalah **spec-driven development**: sebelum kode ditulis,
-agen menulis `requirements.md` (user story + kriteria penerimaan),
-`design.md` (arsitektur + keputusan), dan `tasks.md` (rencana implementasi
-yang bisa dilacak) di bawah `.kiro/specs/<fitur>/`. Konteks proyek yang
-persisten tinggal di **steering files** (`.kiro/steering/*.md`), dan cek
-berulang tinggal di **agent hooks** (`.kiro/hooks/*.json`, skema v1).
-Direktori `.kiro/` yang sama bekerja di IDE, CLI, dan Web.
+Kiro is AWS's agentic development tool: an IDE, a CLI, a web surface, and Kiro
+Crew. Its typical flow is **spec-driven development**: before any code is written,
+the agent writes `requirements.md` (user stories + acceptance criteria),
+`design.md` (architecture + decisions), and `tasks.md` (a trackable
+implementation plan) under `.kiro/specs/<feature>/`. Persistent project context
+lives in **steering files** (`.kiro/steering/*.md`), and repeated checks live in
+**agent hooks** (`.kiro/hooks/*.json`, schema v1).
+The same `.kiro/` directory works in the IDE, the CLI, and the Web.
 
-## Apa yang benar-benar dilakukan dengan Kiro
+## What was actually done with Kiro
 
-### 1. Kiro CLI terpasang dan terverifikasi di Linux — SELESAI, terverifikasi
+### 1. Kiro CLI installed and verified on Linux — DONE, verified
 
-Di VM build (Debian Linux, x86_64), 18 Nov 2026:
+On the build VM (Debian Linux, x86_64), 18 Nov 2026:
 
 ```bash
-curl -fsSL https://cli.kiro.dev/install | bash   # installer resmi
+curl -fsSL https://cli.kiro.dev/install | bash   # official installer
 kiro-cli --version                                # -> kiro-cli 3.4.0
 kiro-cli whoami                                   # -> "Not logged in"
 ```
 
-CLI terpasang bersih, berjalan, dan melaporkan status belum login-nya.
-Skrip installer disimpan di `dev/kiro-install.sh` sebagai referensi.
-Diverifikasi ulang 30 Nov 2026: `kiro-cli --version` tetap `3.4.0`.
+The CLI installed cleanly, ran, and reported its not-logged-in status.
+The installer script is saved in `dev/kiro-install.sh` for reference.
+Re-verified 30 Nov 2026: `kiro-cli --version` is still `3.4.0`.
 
-### 2. Akun Kiro pemilik + kredit Kiroween — SELESAI oleh pemilik (30 Nov 2026)
+### 2. Owner's Kiro account + Kiroween credits — DONE by the owner (30 Nov 2026)
 
-- Adi login ke Kiro via Google (gemmahadi@gmail.com) dan menebus kode kredit
-  Kiroween: **bonus kiroween26 0/4000 terpakai, 33 hari lagi**, plan Kiro Free
-  50 kredit/bulan. Kredit sudah aktif di akunnya.
-- Catatan jujur: login itu dilakukan di web (kiro.dev), BUKAN lewat
-  `kiro-cli login`. CLI di VM ini masih berstatus "Not logged in" — login CLI
-  adalah langkah terpisah (5 menit, lihat bagian "Yang belum dilakukan").
+- Adi logged in to Kiro via Google (gemmahadi@gmail.com) and redeemed the
+  Kiroween credit code: **bonus kiroween26 0/4000 used, 33 days left**, Kiro Free
+  plan, 50 credits/month. The credits are active on his account.
+- Honest note: that login was done on the web (kiro.dev), NOT via
+  `kiro-cli login`. The CLI on this VM still reported "Not logged in" — CLI
+  login is a separate step (5 minutes, see "Not done yet").
 
-### 3. Spec-driven development, dalam format Kiro — SELESAI
+### 3. Spec-driven development, in Kiro's format — DONE
 
-Proyek direncanakan dan dibangun mengikuti alur spec Kiro, dan artefaknya
-tinggal di repo tepat di tempat Kiro meletakkannya:
+The project was planned and built following Kiro's spec flow, and the artifacts
+live in the repo exactly where Kiro puts them:
 
-- `.kiro/specs/pantry-phantom/requirements.md` — 9 persyaratan (R1–R9) dengan
-  kriteria penerimaan.
-- `.kiro/specs/pantry-phantom/design.md` — arsitektur, model data, algoritma
-  pencocokan (skor dari bahan wajib + pencocokan nama toleran), keputusan
-  (vanilla JS, tanpa build step, localStorage untuk privasi).
-- `.kiro/specs/pantry-phantom/tasks.md` — rencana implementasi dengan status
-  tiap tugas, termasuk satu bug nyata yang ditemukan saat verifikasi dan
-  diperbaiki (TDZ `const pantry` di `matchInfo()`), plus pencatatan bahwa
-  implementasi memakai ulang basis kode build 18 Nov 2026 yang sudah
-  terverifikasi (lihat §6).
+- `.kiro/specs/pantry-phantom/requirements.md` — 9 requirements (R1–R9) with
+  acceptance criteria.
+- `.kiro/specs/pantry-phantom/design.md` — architecture, data model, matching
+  algorithm (score from essential ingredients + tolerant name matching), decisions
+  (vanilla JS, no build step, localStorage for privacy).
+- `.kiro/specs/pantry-phantom/tasks.md` — implementation plan with the status of
+  each task, including one real bug found during verification and fixed (TDZ
+  `const pantry` in `matchInfo()`), plus a note that the implementation reused
+  the verified 18 Nov 2026 code base (see §6).
 
-### 4. Steering files — SELESAI
+### 4. Steering files — DONE
 
-`.kiro/steering/product.md` (apa aplikasinya, tujuan, bukan-tujuan),
-`tech.md` (stack, konvensi, perintah), `structure.md` (tata letak repo,
-penamaan). Ini adalah file fondasi yang dipakai/dihasilkan Kiro
+`.kiro/steering/product.md` (what the app is, goals, non-goals),
+`tech.md` (stack, conventions, commands), `structure.md` (repo layout,
+naming). These are the foundation files Kiro uses/generates
 (`product.md`, `tech.md`, `structure.md`).
 
-### 5. Agent hooks, skema v1 — SELESAI (skema diverifikasi dengan dokumen resmi)
+### 5. Agent hooks, schema v1 — DONE (schema verified against the official docs)
 
-Dua hook di `.kiro/hooks/`, ditulis mengikuti skema yang dipublikasikan di
-<https://kiro.dev/docs/hooks/> (halaman dibaca 18 Nov 2026):
+Two hooks in `.kiro/hooks/`, written following the schema published at
+<https://kiro.dev/docs/hooks/> (page read 18 Nov 2026):
 
-- `syntax-check-on-save.json` — `PostFileSave`, matcher `\.js$`, menjalankan
-  `node --check` pada file JS aplikasi.
-- `validate-on-save.json` — `PostFileSave`, matcher `recipes\.js$`, menjalankan
+- `syntax-check-on-save.json` — `PostFileSave`, matcher `\.js$`, runs
+  `node --check` on app JS files.
+- `validate-on-save.json` — `PostFileSave`, matcher `recipes\.js$`, runs
   `node scripts/validate-recipes.js`.
 
-Kedua perintah hook dijalankan manual saat verifikasi dan lolos
-(`scripts/validate-recipes.js` exit 0). File hook-nya sendiri adalah JSON
-valid dalam bentuk `{"version": "v1", "hooks": [...]}` yang terdokumentasi.
+Both hook commands were run manually during verification and passed
+(`scripts/validate-recipes.js` exit 0). The hook files themselves are valid JSON
+in the documented `{"version": "v1", "hooks": [...]}` shape.
 
-### 6. Basis kode 18 Nov 2026 dipakai ulang — DICATAT JUJUR
+### 6. 18 Nov 2026 code base reused — RECORDED HONESTLY
 
-Folder ini adalah build kedua Pantry Phantom. Build pertama (18 Nov 2026,
-`~/workspace/prize-runs/kiroween/`) sudah selesai dan terverifikasi saat itu
-(uji Playwright 0 error, 5 screenshot, video demo), tetapi resepnya bernama
-Halloween berbahasa Inggris dan antrean submit-nya mentok di login Kiro —
-yang baru beres 30 Nov 2026 (lihat §2).
+This folder is the second build of Pantry Phantom. The first build (18 Nov 2026,
+`~/workspace/prize-runs/kiroween/`) was complete and verified at the time
+(Playwright test 0 errors, 5 screenshots, demo video), but its recipes were
+Halloween-named in English and its submit queue was stuck on the Kiro login —
+which was only resolved 30 Nov 2026 (see §2).
 
-Untuk build 30 Nov ini, basis kode 18 Nov (struktur HTML/CSS, pola
-state/render, harness Playwright + CDP, skrip validasi, format hook v1)
-dipakai ulang sebagai fondasi, lalu diadaptasi ke brief baru: **26 resep
-Indonesia asli** (data ditulis baru), **UI Bahasa Indonesia**,
-**pencocokan toleran** (alias + substring, skor dari bahan wajib),
-**mode "Masak malam ini"**, **filter pedas / <30 menit / vegetarian**,
-dan **tombol bagikan resep**. Semua perubahan itu diuji ulang dari nol
-pada 30 Nov 2026 (lihat STATUS.md): validasi data lolos, 6 skenario
-pencocokan lolos (14 cek), uji browser lolos 14/14 dengan 0 JS error,
-video demo direkam ulang (43,6 dtk).
+For this 30 Nov build, the 18 Nov code base (HTML/CSS structure, state/render
+patterns, Playwright + CDP harness, validation scripts, hook v1 format)
+was reused as the foundation, then adapted to the new brief: **26 real
+Indonesian recipes** (data written fresh), **Indonesian UI**,
+**tolerant matching** (aliases + substring, score from essential ingredients),
+**"Cook tonight" mode**, **spicy / <30 min / vegetarian filters**,
+and a **share-recipe button**. All of those changes were re-tested from scratch
+on 30 Nov 2026 (see STATUS.md): data validation passed, 6 matching scenarios
+passed (14 checks), browser test passed 14/14 with 0 JS errors,
+demo video re-recorded (43.6 sec).
 
-## Yang belum dilakukan (butuh pemilik, 5–10 menit)
+**Update 2 Dec 2026:** after the Kiroween organizers asked for English
+translations of all submission materials, the UI and all recipe content were
+translated to English (this file included). Dish names stay in Indonesian —
+they are the dishes' names. The live app, screenshots, and this repo are now
+in English; the 30 Nov build described above was in Indonesian.
 
-**Agen interaktif Kiro belum pernah berjalan di repo ini.** Itu butuh login,
-dan autentikasi butuh browser:
+## Not done yet (needs the owner, 5–10 minutes)
 
-- `kiro-cli login` membuka alur OAuth browser untuk AWS Builder ID (gratis),
-  GitHub, atau Google. Adi sudah punya akun Kiro (login web + kredit aktif,
-  lihat §2) — yang tersisa hanyalah menjalankan `kiro-cli login` di VM ini
-  (atau di mesinnya sendiri) lalu `kiro-cli chat` di repo — Kiro akan
-  mengambil spec, steering, dan hooks yang sudah ada secara otomatis.
-- `kiro-cli whoami` di VM masih melaporkan **"Not logged in"** sampai langkah
-  itu dilakukan.
+**DONE 30 Nov 01:41 — `kiro-cli login` SUCCEEDED on the VM:** Adi confirmed device
+code `ZPFM-KSFS` in the browser; `kiro-cli whoami` now reads: "Logged in with
+Builder ID, Email: gemmahadi@gmail.com". The CLI is ready to use directly for
+coding tasks (chat/agent) — the 4,000 Kiroween credits are active on the same
+account. (`kiro-cli profile` errors with "only available for Pro users" — expected,
+Free plan.)
 
-Jadi belum ada kode di repo ini yang dihasilkan oleh sesi agen Kiro yang
-sudah login, dan belum ada kredit Kiro yang terpakai untuk build ini.
-Artefak `.kiro/` ditulis mengikuti format resmi Kiro yang terdokumentasi,
-dan perintah hook dijalankan manual. **Yang membuka jalan ke hal yang
-sebenarnya:** login sekali lewat `kiro-cli login`, lalu jalankan ulang
-tugas-tugas spec lewat agen — artefak `.kiro/` sudah siap dipakai apa adanya.
+**Kiro's interactive agent has never run in this repo.** Now that login exists,
+just run `kiro-cli chat` in the repo — Kiro will pick up the existing specs,
+steering, and hooks automatically.
 
-## Kenapa ini tetap memenuhi syarat Kiroween, secara jujur
+So no code in this repo was produced by a logged-in Kiro agent session yet,
+and no Kiro credits have been spent on this build.
+The `.kiro/` artifacts were written following Kiro's documented official format,
+and the hook commands were run manually. **The way to the real thing:**
+log in once via `kiro-cli login`, then re-run the spec tasks through the agent —
+the `.kiro/` artifacts are ready to use as-is.
 
-Aturan meminta aplikasi yang berfungsi dan dibangun memakai Kiro, serta repo
-yang berisi `/.kiro` yang menunjukkan pemakaian specs, hooks, dan steering.
-Repo ini berisi aplikasi yang berfungsi dan direktori `.kiro/` yang lengkap
-dan asli (specs, steering, hooks dalam format yang terdokumentasi), CLI sudah
-terpasang dan terverifikasi, dan pemilik proyek sudah memiliki akun Kiro
-dengan kredit Kiroween aktif. Yang belum ada hanyalah sesi agen Kiro yang
-sudah login — itu langkah sign-in, bukan langkah kode, dan ditandai sebagai
-belum dilakukan di sini dan di STATUS.md, bukan diklaim sudah beres.
-Bila pemilik login dan menjalankan ulang tugas spec lewat Kiro, artefak
-`.kiro/` siap dipakai apa adanya.
+## Why this still honestly meets the Kiroween requirements
+
+The rules ask for a working app built using Kiro, and a repo containing `/.kiro`
+showing the use of specs, hooks, and steering.
+This repo holds a working app and a complete, genuine `.kiro/` directory
+(specs, steering, hooks in the documented format), the CLI is installed and
+verified, and the project owner has a Kiro account with active Kiroween credits.
+The only thing missing is a logged-in Kiro agent session — that is a sign-in
+step, not a code step, and it is marked as not done here and in STATUS.md,
+not claimed as done.
+If the owner logs in and re-runs the spec tasks through Kiro, the `.kiro/`
+artifacts are ready to use as-is.

@@ -1,96 +1,94 @@
 # 👻 Pantry Phantom
 
-**Mau masak apa malam ini dari bahan yang sudah ada di dapur?**
+**What can I cook tonight with what's already in my kitchen?**
 
-Pantry Phantom adalah aplikasi web gratis, tanpa daftar, yang mencocokkan
-**26 resep asli Indonesia** dengan bahan yang sudah ada di dapurmu — dengan
-sentuhan Halloween. Beri tahu Phantom isi dapurmu, dan ia menunjukkan persen
-kecocokan tiap resep, tepatnya bahan apa yang masih kurang, lalu mengumpulkan
-bahan yang kurang itu ke daftar belanja.
+Pantry Phantom is a free, no-sign-up web app that matches
+**26 real Indonesian recipes** against the ingredients already in your kitchen — with
+a Halloween twist. Tell the Phantom what's in your pantry, and it shows each
+recipe's match percentage, exactly which ingredients you're still missing, then collects
+the missing ones into a shopping list.
 
-Dibuat untuk **Kiroween 2026** (Costume Contest) oleh **GEMMA WORKS**.
+Built for **Kiroween 2026** (Costume Contest) by **GEMMA WORKS**.
 
-![Pantry Phantom — grid resep](shots/02-demo-pantry.png)
+![Pantry Phantom — recipe grid](shots/02-demo-pantry.png)
 
-## Coba
+## Try it
 
-Tanpa instalasi, tanpa akun. Buka `index.html` di browser, atau jalankan
-server lokal:
+No installation, no account. Open `index.html` in a browser, or run a
+local server:
 
 ```bash
 python3 -m http.server 8321
-# buka http://localhost:8321
+# open http://localhost:8321
 ```
 
-Atau deploy folder ini ke hosting statis mana pun (GitHub Pages, Netlify, nginx).
+Or deploy this folder to any static host (GitHub Pages, Netlify, nginx).
 
-## Fitur
+## Features
 
-- 🧺 **Dapur** — ketik bahan (dengan saran langsung) atau ketuk chip cepat
-  bahan dapur Indonesia per kategori (Karbo, Protein, Sayur, Bumbu, Lainnya).
-  Tersimpan di browser, tetap ada sesudah reload.
-- 🔍 **Pencocokan langsung** — setiap resep menampilkan persen kecocokan yang
-  dihitung dari bahan WAJIB saja; resep 100% menyala hijau. Pencocokan nama
-  bahan toleran (alias + substring), jadi "nasi" tetap cocok dengan
-  "nasi putih".
-- 🍲 **26 resep Indonesia asli** — Nasi Goreng, Soto Ayam, Rawon, Sayur Lodeh,
-  Rendang, Gado-Gado, Tempe Orek, dan lainnya. Bahan + langkah yang benar,
-  bukan karangan.
-- 🌙 **Masak malam ini** — satu tombol membuka resep dengan kecocokan tertinggi.
-- 🎛️ **Filter** — cari, pedas/tanpa pedas, di bawah 30 menit, vegetarian saja,
-  favorit saja, urutkan (paling cocok / paling cepat / A–Z).
-- 📖 **Detail resep** — bahan lengkap dengan takaran dan tanda wajib, langkah
-  bernomor, tombol bagikan resep.
-- 🛒 **Daftar belanja** — satu ketuk menambahkan bahan yang kurang dari resep;
-  centang item yang sudah dibeli, salin daftar, kosongkan daftar.
-- 🔮 **Panggil resep** — pilihan acak, diutamakan yang kecocokannya ≥ 60%.
-- ♥ **Favorit** — tersimpan di browser.
-- 🕷️ **UI Halloween** — tema dapur berhantu yang gelap, hantu melayang,
-  aksen labu oranye. Responsif HP.
+- 🧺 **Pantry** — type ingredients (with live suggestions) or tap quick-add
+  chips for Indonesian pantry ingredients by category (Carbs, Protein, Vegetables,
+  Seasoning, Other). Saved in your browser, persists after reload.
+- 🔍 **Live matching** — every recipe shows a match percentage computed
+  from ESSENTIAL ingredients only; 100% recipes glow green. Tolerant name
+  matching (aliases + substring), so "rice" still matches "white rice".
+- 🍲 **26 real Indonesian recipes** — Nasi Goreng, Soto Ayam, Rawon, Sayur Lodeh,
+  Rendang, Gado-Gado, Tempe Orek, and more. Real ingredients + steps,
+  not made up.
+- 🌙 **Cook tonight** — one button opens the best-matching recipe.
+- 🎛️ **Filters** — search, spicy/not spicy, under 30 minutes, vegetarian only,
+  favorites only, sort (best match / quickest / A–Z).
+- 📖 **Recipe details** — full ingredients with quantities and essential marks,
+  numbered steps, share button.
+- 🛒 **Shopping list** — one tap adds a recipe's missing ingredients;
+  check off items you've bought, copy the list, clear the list.
+- 🔮 **Summon a recipe** — random pick, preferring matches ≥ 60%.
+- ♥ **Favorites** — saved in your browser.
+- 🕷️ **Halloween UI** — dark haunted-kitchen theme, floating ghosts,
+  orange pumpkin accents. Mobile responsive.
 
-## Privasi
+## Privacy
 
-Dapur, favorit, dan daftar belanjamu tersimpan **hanya di browsermu**
-(`localStorage`). Tidak ada yang dikirim ke server. Tanpa akun, tanpa
-pelacakan, tanpa iklan.
+Your pantry, favorites, and shopping list are stored **only in your browser**
+(`localStorage`). Nothing is sent to a server. No account, no tracking, no ads.
 
-## Cara dibuat (Kiro)
+## How it was built (Kiro)
 
-Proyek ini dibuat mengikuti alur spec-driven Kiro:
+This project was built following Kiro's spec-driven flow:
 
-- **Specs** — `.kiro/specs/pantry-phantom/` berisi `requirements.md`,
-  `design.md`, dan `tasks.md` (rencana + log verifikasi).
-- **Steering** — `.kiro/steering/` berisi `product.md`, `tech.md`, `structure.md`.
-- **Hooks** — `.kiro/hooks/` berisi dua hook skema v1
-  (cek sintaks + validasi resep saat file disimpan).
+- **Specs** — `.kiro/specs/pantry-phantom/` holds `requirements.md`,
+  `design.md`, and `tasks.md` (plan + verification log).
+- **Steering** — `.kiro/steering/` holds `product.md`, `tech.md`, `structure.md`.
+- **Hooks** — `.kiro/hooks/` holds two schema-v1 hooks
+  (syntax check + recipe validation on file save).
 
-Lihat **[KIRO_USAGE.md](KIRO_USAGE.md)** untuk write-up jujur dan terperinci
-tentang apa yang benar-benar dilakukan dengan Kiro — termasuk apa yang masih
-butuh sesi Kiro yang sudah login. Ringkasnya: Kiro CLI 3.4.0 terpasang dan
-terverifikasi di Linux; pemilik proyek (Adi) sudah login ke Kiro via Google
-dan menebus 4.000 kredit Kiroween pada 30 Nov 2026; artefak spec/steering/hook
-ditulis mengikuti format resmi Kiro dan divalidasi dengan dokumen resmi.
+See **[KIRO_USAGE.md](KIRO_USAGE.md)** for an honest, detailed write-up
+of what was actually done with Kiro — including what still needs a logged-in
+Kiro session. In short: Kiro CLI 3.4.0 installed and verified on Linux;
+the project owner (Adi) logged in to Kiro via Google and redeemed 4,000
+Kiroween credits on 30 Nov 2026; the spec/steering/hook artifacts were
+written following Kiro's official format and validated against the official docs.
 
-## Uji sendiri
+## Test it yourself
 
 ```bash
-node --check data/recipes.js && node --check app.js   # sintaks
-node scripts/validate-recipes.js                     # integritas data resep
-node tools/test-matching.js                          # logika pencocokan (6 skenario)
-PYTHONPATH=$HOME/.local/lib/python3.12/site-packages python3 dev/test-app.py   # e2e browser + screenshot
+node --check data/recipes.js && node --check app.js   # syntax
+node scripts/validate-recipes.js                     # recipe data integrity
+node tools/test-matching.js                          # matching logic (6 scenarios)
+PYTHONPATH=$HOME/.local/lib/python3.12/site-packages python3 dev/test-app.py   # e2e browser + screenshots
 ```
 
-Uji browser (30 Nov 2026) lolos 14/14 dengan 0 JS error: dapur kosong →
-dapur demo (17 bahan, 6 resep 100%) → modal resep 88% → daftar belanja +3 →
-filter vegetarian (9 resep) → filter <30 mnt (10 resep) → cari "rendang"
-(1 resep) → masak malam ini (Nasi Goreng) → favorit → panggil resep →
-tampilan HP 390px. Screenshot: `shots/`. Video demo: `dev/demo/pantry-phantom-demo.mp4` (43,6 dtk).
+Browser test (30 Nov 2026) passed 14/14 with 0 JS errors: empty pantry →
+demo pantry (17 ingredients, 6 recipes at 100%) → recipe modal 88% → shopping list +3 →
+vegetarian filter (9 recipes) → <30 min filter (10 recipes) → search "rendang"
+(1 recipe) → cook tonight (Nasi Goreng) → favorite → summon recipe →
+390px phone view. Screenshots: `shots/`. Demo video: `dev/demo/pantry-phantom-demo.mp4` (43.6 sec).
 
-## Teknologi
+## Tech
 
-HTML + CSS + JavaScript murni. Tanpa framework, tanpa bundler, tanpa backend,
-tanpa dependensi runtime, tanpa CDN.
+Pure HTML + CSS + JavaScript. No framework, no bundler, no backend,
+no runtime dependencies, no CDN.
 
-## Lisensi
+## License
 
-MIT — lihat [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).

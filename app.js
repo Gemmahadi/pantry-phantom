@@ -1,31 +1,35 @@
-// Pantry Phantom — logika aplikasi. Tanpa build step, tanpa backend, tanpa dependensi.
-// Dapur, favorit, dan daftar belanja tersimpan di localStorage; resep dari data/recipes.js.
-// Fungsi pencocokan (normalizeName, ALIASES, ownsIngredient, matchInfo) adalah
-// fungsi murni — tidak menyentuh DOM — sehingga bisa diuji lewat Node
-// (lihat tools/test-matching.js, yang mencerminkan fungsi-fungsi ini).
+// Pantry Phantom — app logic. No build step, no backend, no dependencies.
+// Pantry, favorites, and shopping list are stored in localStorage; recipes come from data/recipes.js.
+// The matching functions (normalizeName, ALIASES, ownsIngredient, matchInfo) are
+// pure functions — they don't touch the DOM — so they can be tested via Node
+// (see tools/test-matching.js, which mirrors these functions).
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-// ---------- Normalisasi & pencocokan ----------
+// ---------- Normalization & matching ----------
 function normalizeName(s) {
   return s.toLowerCase().trim().replace(/\s+/g, " ");
 }
 
-// Alias singkat: kata yang biasa diketik pengguna -> nama bahan kanonis di resep.
+// Short aliases: words users commonly type -> canonical ingredient name in the recipes.
 const ALIASES = {
-  "nasi": "nasi putih",
-  "mie": "mie telur",
-  "santan kara": "santan",
-  "gula": "gula pasir",
-  "kecap": "kecap manis",
-  "cabai": "cabai merah",
-  "bawang": "bawang merah",
+  "rice": "white rice",
+  "noodle": "egg noodles",
+  "noodles": "egg noodles",
+  "coconut cream": "coconut milk",
+  "sugar": "granulated sugar",
+  "soy sauce": "sweet soy sauce",
+  "chili": "red chili",
+  "chilli": "red chili",
+  "onion": "shallot",
+  "water spinach": "kangkung",
+  "kangkong": "kangkung",
 };
 
-// Apakah satu bahan dapur (pantryItem, sudah ternormalisasi) memenuhi
-// satu bahan resep (ingredientName)? Cocok bila sama persis, sama sesudah
-// alias, atau salah satu mengandung yang lain (substring, min. 3 karakter).
+// Does one pantry item (pantryItem, already normalized) satisfy
+// one recipe ingredient (ingredientName)? Match on exact equality, after
+// aliasing, or when one contains the other (substring, min. 3 characters).
 function ownsIngredient(pantryItem, ingredientName) {
   const p = normalizeName(ALIASES[pantryItem] || pantryItem);
   const n = normalizeName(ingredientName);
@@ -41,8 +45,8 @@ function pantryOwns(pantry, ingredientName) {
   return false;
 }
 
-// Skor = bahan WAJIB (essential) yang dimiliki / total bahan wajib x 100%.
-// Bila resep tidak punya bahan wajib, penyebutnya semua bahan.
+// Score = ESSENTIAL ingredients owned / total essential ingredients x 100%.
+// If a recipe has no essential ingredients, the denominator is all ingredients.
 function matchInfo(recipe, pantrySet) {
   const p = pantrySet || pantry;
   const essentials = recipe.ingredients.filter(i => i.essential);
@@ -58,20 +62,20 @@ function matchInfo(recipe, pantrySet) {
   };
 }
 
-// ---------- Chip cepat (bahan dapur Indonesia, nama kanonis sesuai data resep) ----------
+// ---------- Quick-add chips (Indonesian pantry ingredients, canonical names matching the recipe data) ----------
 const PANTRY_AISLES = [
-  { name: "Karbo", items: ["nasi putih", "beras", "mie telur", "kentang", "soun"] },
-  { name: "Protein", items: ["telur", "telur rebus", "ayam", "daging sapi", "buntut sapi", "tempe", "tahu", "bakso"] },
-  { name: "Sayur", items: ["wortel", "kol", "bayam", "kangkung", "tomat", "jagung manis", "kacang panjang", "labu siam", "tauge", "buncis", "kembang kol", "sawi hijau", "seledri", "daun bawang"] },
-  { name: "Bumbu", items: ["bawang merah", "bawang putih", "cabai merah", "cabai rawit", "kecap manis", "kecap asin", "saus tiram", "garam", "gula pasir", "gula merah", "minyak goreng", "santan", "serai", "daun salam", "daun jeruk", "jahe", "kunyit", "lengkuas", "ketumbar", "kemiri", "asam jawa", "pala"] },
-  { name: "Lainnya", items: ["air", "tepung terigu", "kelapa parut", "daun pisang", "kerupuk"] },
+  { name: "Carbs", items: ["white rice", "rice", "egg noodles", "potato", "glass noodles"] },
+  { name: "Protein", items: ["egg", "boiled egg", "chicken", "beef", "oxtail", "tempeh", "tofu", "meatballs"] },
+  { name: "Vegetables", items: ["carrot", "cabbage", "spinach", "kangkung", "tomato", "sweet corn", "long beans", "chayote", "bean sprouts", "green beans", "cauliflower", "mustard greens", "celery", "spring onion"] },
+  { name: "Seasoning", items: ["shallot", "garlic", "red chili", "bird's eye chili", "sweet soy sauce", "soy sauce", "oyster sauce", "salt", "granulated sugar", "palm sugar", "cooking oil", "coconut milk", "lemongrass", "bay leaf", "kaffir lime leaf", "ginger", "turmeric", "galangal", "coriander", "candlenut", "tamarind", "nutmeg"] },
+  { name: "Other", items: ["water", "wheat flour", "grated coconut", "banana leaf", "crackers"] },
 ];
 
-// Semua nama bahan unik dari data resep (untuk saran ketik).
+// All unique ingredient names from the recipe data (for type-ahead suggestions).
 const ALL_INGREDIENT_NAMES = [...new Set(RECIPES.flatMap(r => r.ingredients.map(i => normalizeName(i.name))))].sort();
 
 function labelFor(name) {
-  return name.replace(/\b\w/g, c => c.toUpperCase());
+  return name.replace(/(^|\s)\w/g, c => c.toUpperCase());
 }
 
 // ---------- State ----------
@@ -93,10 +97,10 @@ function save() {
     localStorage.setItem("pp-pantry", JSON.stringify([...pantry]));
     localStorage.setItem("pp-favorites", JSON.stringify([...favorites]));
     localStorage.setItem("pp-shopping", JSON.stringify(shopping));
-  } catch { /* mode privat ketat: tetap jalan di memori */ }
+  } catch { /* strict private mode: keep working in memory */ }
 }
 
-// ---------- Filter ----------
+// ---------- Filters ----------
 function recipeMatchesFilters(recipe, info) {
   if (filters.spicy === "yes" && !recipe.spicy) return false;
   if (filters.spicy === "no" && recipe.spicy) return false;
@@ -121,19 +125,19 @@ function sortScored(scored) {
   return scored;
 }
 
-// ---------- UI dapur ----------
+// ---------- Pantry UI ----------
 function renderPantry() {
   const box = $("#pantry-chips");
   box.innerHTML = "";
   if (pantry.size === 0) {
-    box.innerHTML = `<p class="hint">Dapurmu masih kosong. Tambahkan bahan di bawah — Phantom akan menemukan yang bisa kamu masak.</p>`;
+    box.innerHTML = `<p class="hint">Your pantry is still empty. Add ingredients below — the Phantom will find what you can cook.</p>`;
   }
   [...pantry].sort().forEach(key => {
     const chip = document.createElement("button");
     chip.className = "chip chip-in";
     chip.type = "button";
     chip.innerHTML = `${labelFor(key)} <span aria-hidden="true">×</span>`;
-    chip.title = "Hapus dari dapur";
+    chip.title = "Remove from pantry";
     chip.onclick = () => { pantry.delete(key); save(); renderAll(); };
     box.appendChild(chip);
   });
@@ -166,29 +170,29 @@ function renderQuickAdd() {
   });
 }
 
-// ---------- UI resep ----------
+// ---------- Recipe UI ----------
 function recipeCard(recipe) {
   const info = matchInfo(recipe);
   const card = document.createElement("article");
   card.className = "card";
   card.tabIndex = 0;
   const badges = [];
-  if (recipe.spicy) badges.push(`<span class="badge badge-spicy">🌶 Pedas</span>`);
+  if (recipe.spicy) badges.push(`<span class="badge badge-spicy">🌶 Spicy</span>`);
   if (recipe.vegetarian) badges.push(`<span class="badge badge-diet">🥬 Vegetarian</span>`);
   const pctClass = info.pct === 100 ? "pct-full" : info.pct >= 60 ? "pct-good" : "pct-low";
   const missingShown = info.missing.slice(0, 3).map(i =>
     i.essential ? `<b>${i.name}</b>` : i.name).join(", ");
   card.innerHTML = `
     <div class="card-top">
-      <span class="match ${pctClass}">${info.pct}% cocok</span>
-      <button class="fav ${favorites.has(recipe.id) ? "fav-on" : ""}" type="button" aria-label="Ubah favorit" title="Simpan ke favorit">${favorites.has(recipe.id) ? "♥" : "♡"}</button>
+      <span class="match ${pctClass}">${info.pct}% match</span>
+      <button class="fav ${favorites.has(recipe.id) ? "fav-on" : ""}" type="button" aria-label="Toggle favorite" title="Save to favorites">${favorites.has(recipe.id) ? "♥" : "♡"}</button>
     </div>
     <h3>${recipe.name}</h3>
     <p class="tagline">${recipe.desc}</p>
-    <p class="meta">⏱ ${recipe.time} mnt &nbsp;·&nbsp; ${recipe.difficulty} &nbsp;·&nbsp; ${recipe.servings} porsi</p>
-    <p class="have-line">${info.have.length}/${recipe.ingredients.length} bahan ada di dapurmu${info.missing.length ? ` · kurang: ${missingShown}${info.missing.length > 3 ? "…" : ""}` : " — kamu punya semuanya!"}</p>
+    <p class="meta">⏱ ${recipe.time} min &nbsp;·&nbsp; ${recipe.difficulty} &nbsp;·&nbsp; ${recipe.servings} servings</p>
+    <p class="have-line">${info.have.length}/${recipe.ingredients.length} ingredients in your pantry${info.missing.length ? ` · missing: ${missingShown}${info.missing.length > 3 ? "…" : ""}` : " — you have everything!"}</p>
     <div class="card-foot">${badges.join("")}
-      <button class="btn btn-small" type="button">Lihat resep →</button>
+      <button class="btn btn-small" type="button">View recipe →</button>
     </div>`;
   card.querySelector(".fav").onclick = (e) => {
     e.stopPropagation();
@@ -205,13 +209,13 @@ function renderRecipes() {
   const scored = sortScored(RECIPES.map(r => ({ r, info: matchInfo(r) }))
     .filter(({ r, info }) => recipeMatchesFilters(r, info)));
   list.innerHTML = "";
-  $("#result-count").textContent = `${scored.length} resep ditemukan`;
+  $("#result-count").textContent = `${scored.length} recipes found`;
   if (scored.length === 0) {
     list.innerHTML = `<div class="empty">
       <div class="ghost-big">👻</div>
-      <h3>Belum ada resep yang cocok…</h3>
-      <p>Coba longgarkan filter, tambah bahan ke dapur, atau hapus pencarian.</p>
-      <button class="btn" type="button" id="reset-filters">Hapus semua filter</button>
+      <h3>No recipes match yet…</h3>
+      <p>Try loosening the filters, add ingredients to your pantry, or clear the search.</p>
+      <button class="btn" type="button" id="reset-filters">Clear all filters</button>
     </div>`;
     $("#reset-filters").onclick = resetFilters;
     return;
@@ -219,11 +223,11 @@ function renderRecipes() {
   scored.forEach(({ r }) => list.appendChild(recipeCard(r)));
   const full = RECIPES.filter(r => matchInfo(r).pct === 100).length;
   $("#cookable-count").textContent = pantry.size === 0
-    ? "Masukkan bahan untuk melihat apa yang bisa kamu masak sekarang."
-    : `${full} resep bisa dimasak penuh dengan dapurmu.`;
+    ? "Add ingredients to see what you can cook right now."
+    : `${full} recipes fully cookable with your pantry.`;
 }
 
-// ---------- Modal resep ----------
+// ---------- Recipe modal ----------
 function openRecipe(id) {
   const recipe = RECIPES.find(r => r.id === id);
   if (!recipe) return;
@@ -233,15 +237,15 @@ function openRecipe(id) {
   const haveEssential = totalEssential - info.missingEssential.length;
   $("#modal-title").textContent = recipe.name;
   $("#modal-tagline").textContent = recipe.desc;
-  $("#modal-meta").textContent = `⏱ ${recipe.time} mnt · ${recipe.difficulty} · ${recipe.servings} porsi${recipe.spicy ? " · 🌶 Pedas" : ""}${recipe.vegetarian ? " · 🥬 Vegetarian" : ""}`;
-  $("#modal-match").textContent = `${info.pct}% cocok — kamu punya ${haveEssential} dari ${totalEssential} bahan wajib`;
+  $("#modal-meta").textContent = `⏱ ${recipe.time} min · ${recipe.difficulty} · ${recipe.servings} servings${recipe.spicy ? " · 🌶 Spicy" : ""}${recipe.vegetarian ? " · 🥬 Vegetarian" : ""}`;
+  $("#modal-match").textContent = `${info.pct}% match — you have ${haveEssential} of ${totalEssential} essential ingredients`;
   $("#modal-match").className = "modal-match " + (info.pct === 100 ? "pct-full" : info.pct >= 60 ? "pct-good" : "pct-low");
   $("#modal-ingredients").innerHTML = recipe.ingredients.map(i => {
     const owned = pantryOwns(pantry, i.name);
     return `
     <li class="${owned ? "have" : "missing"}">
       <span class="ing-mark">${owned ? "✓" : "○"}</span>
-      <span><strong>${labelFor(i.name)}</strong> — ${i.amount}${i.essential ? " · wajib" : ""}</span>
+      <span><strong>${labelFor(i.name)}</strong> — ${i.amount}${i.essential ? " · essential" : ""}</span>
     </li>`;
   }).join("");
   $("#modal-steps").innerHTML = recipe.steps.map(s => `<li>${s}</li>`).join("");
@@ -249,12 +253,12 @@ function openRecipe(id) {
   const shopBtn = $("#add-missing");
   shopBtn.disabled = missing.length === 0;
   shopBtn.textContent = missing.length === 0
-    ? "Kamu punya semuanya — selamat memasak! 🎃"
-    : `Tambah ${missing.length} bahan yang kurang ke daftar belanja`;
+    ? "You have everything — happy cooking! 🎃"
+    : `Add ${missing.length} missing ingredients to shopping list`;
   const favBtn = $("#modal-fav");
-  favBtn.textContent = favorites.has(recipe.id) ? "♥ Tersimpan di favorit" : "♡ Simpan ke favorit";
+  favBtn.textContent = favorites.has(recipe.id) ? "♥ Saved to favorites" : "♡ Save to favorites";
   const shareBtn = $("#share-recipe");
-  shareBtn.textContent = "🔗 Bagikan resep";
+  shareBtn.textContent = "🔗 Share recipe";
   $("#modal").classList.add("open");
   $("#modal").setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -269,24 +273,24 @@ function closeRecipe() {
 
 function recipeShareText(recipe) {
   const lines = [];
-  lines.push(`🍲 ${recipe.name} — dari Pantry Phantom`);
+  lines.push(`🍲 ${recipe.name} — from Pantry Phantom`);
   lines.push(recipe.desc);
-  lines.push(`⏱ ${recipe.time} mnt · ${recipe.difficulty} · ${recipe.servings} porsi`);
+  lines.push(`⏱ ${recipe.time} min · ${recipe.difficulty} · ${recipe.servings} servings`);
   lines.push("");
-  lines.push("Bahan:");
+  lines.push("Ingredients:");
   recipe.ingredients.forEach(i => lines.push(`- ${labelFor(i.name)} — ${i.amount}`));
   lines.push("");
-  lines.push("Cara membuat:");
+  lines.push("Method:");
   recipe.steps.forEach((s, idx) => lines.push(`${idx + 1}. ${s}`));
   return lines.join("\n");
 }
 
-// ---------- Daftar belanja ----------
+// ---------- Shopping list ----------
 function renderShopping() {
   const box = $("#shopping-list");
   $("#shopping-count").textContent = shopping.length;
   if (shopping.length === 0) {
-    box.innerHTML = `<p class="hint">Belum ada isinya. Buka resep lalu tambah bahan yang kurang.</p>`;
+    box.innerHTML = `<p class="hint">Nothing here yet. Open a recipe and add its missing ingredients.</p>`;
     $("#copy-shopping").disabled = true;
     $("#clear-shopping").disabled = true;
     return;
@@ -295,7 +299,7 @@ function renderShopping() {
   shopping.forEach((item, idx) => {
     const li = document.createElement("li");
     li.innerHTML = `<label><input type="checkbox" ${item.done ? "checked" : ""}> <span>${item.label}</span></label>
-      <button type="button" aria-label="Hapus">×</button>`;
+      <button type="button" aria-label="Remove">×</button>`;
     li.querySelector("input").onchange = (e) => { shopping[idx].done = e.target.checked; save(); renderShopping(); };
     li.querySelector("button").onclick = () => { shopping.splice(idx, 1); save(); renderShopping(); };
     box.appendChild(li);
@@ -304,7 +308,7 @@ function renderShopping() {
   $("#clear-shopping").disabled = false;
 }
 
-// ---------- Filter / lain-lain ----------
+// ---------- Filters / misc ----------
 function resetFilters() {
   filters = { query: "", spicy: "all", under30: false, vegOnly: false, favsOnly: false, sort: "match" };
   $("#search").value = "";
@@ -324,7 +328,7 @@ function renderAll() {
 }
 
 function init() {
-  // Form tambah bahan
+  // Add-ingredient form
   $("#add-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const input = $("#add-input");
@@ -335,7 +339,7 @@ function init() {
     save(); renderAll();
     input.focus();
   });
-  // Saran ketik dari nama bahan yang dikenal
+  // Type-ahead suggestions from known ingredient names
   $("#add-input").addEventListener("input", (e) => {
     const q = normalizeName(e.target.value);
     const sug = $("#suggestions");
@@ -352,12 +356,12 @@ function init() {
   });
   $("#clear-pantry").onclick = () => { pantry.clear(); save(); renderAll(); };
   $("#demo-pantry").onclick = () => {
-    ["nasi putih", "telur", "bawang merah", "bawang putih", "kecap manis", "cabai merah", "minyak goreng", "garam", "air", "ayam", "tempe", "wortel", "kol", "tomat", "santan", "daun salam", "serai"].forEach(k => pantry.add(k));
+    ["white rice", "egg", "shallot", "garlic", "sweet soy sauce", "red chili", "cooking oil", "salt", "water", "chicken", "tempeh", "carrot", "cabbage", "tomato", "coconut milk", "bay leaf", "lemongrass"].forEach(k => pantry.add(k));
     save(); renderAll();
     $("#recipes").scrollIntoView({ behavior: "smooth" });
   };
 
-  // Filter
+  // Filters
   $("#search").addEventListener("input", (e) => { filters.query = e.target.value; renderRecipes(); });
   $("#spicy").addEventListener("change", (e) => { filters.spicy = e.target.value; renderRecipes(); });
   $("#under30").addEventListener("change", (e) => { filters.under30 = e.target.checked; renderRecipes(); });
@@ -366,7 +370,7 @@ function init() {
   $("#sort").addEventListener("change", (e) => { filters.sort = e.target.value; renderRecipes(); });
   $("#reset-all").onclick = resetFilters;
 
-  // Masak malam ini — resep dengan kecocokan tertinggi (seri: paling sedikit bahan kurang, lalu tercepat)
+  // Cook tonight — best-matching recipe (ties: fewest missing ingredients, then fastest)
   $("#cook-tonight").onclick = () => {
     const scored = sortScored(RECIPES.map(r => ({ r, info: matchInfo(r) }))
       .filter(({ r, info }) => recipeMatchesFilters(r, info)));
@@ -376,7 +380,7 @@ function init() {
     $("#recipes").scrollIntoView({ behavior: "smooth" });
   };
 
-  // Panggil resep — acak, diutamakan yang kecocokannya >= 60%
+  // Summon a recipe — random, preferring matches >= 60%
   $("#summon").onclick = () => {
     const scored = RECIPES.map(r => ({ r, info: matchInfo(r) }));
     const good = scored.filter(s => s.info.pct >= 60);
@@ -397,7 +401,7 @@ function init() {
       if (!shopping.some(s => s.label === label)) shopping.push({ label, done: false });
     });
     save(); renderShopping(); renderRecipes();
-    $("#add-missing").textContent = "Sudah masuk daftar belanja ✓";
+    $("#add-missing").textContent = "Added to shopping list ✓";
     $("#add-missing").disabled = true;
   };
   $("#modal-fav").onclick = () => {
@@ -412,20 +416,20 @@ function init() {
     const btn = $("#share-recipe");
     if (navigator.share) {
       try { await navigator.share({ title: recipe.name, text }); return; }
-      catch { /* pengguna membatalkan — jangan fallback ke clipboard */ return; }
+      catch { /* user cancelled — don't fall back to clipboard */ return; }
     }
     try {
       await navigator.clipboard.writeText(text);
-      btn.textContent = "Disalin ✓";
-      setTimeout(() => { btn.textContent = "🔗 Bagikan resep"; }, 1500);
-    } catch { btn.textContent = "Gagal menyalin"; }
+      btn.textContent = "Copied ✓";
+      setTimeout(() => { btn.textContent = "🔗 Share recipe"; }, 1500);
+    } catch { btn.textContent = "Failed to copy"; }
   };
 
-  // Aksi daftar belanja
+  // Shopping list actions
   $("#copy-shopping").onclick = async () => {
-    const text = "Daftar belanja — Pantry Phantom\n" + shopping.map(s => `${s.done ? "[x]" : "[ ]"} ${s.label}`).join("\n");
-    try { await navigator.clipboard.writeText(text); $("#copy-shopping").textContent = "Disalin ✓"; setTimeout(() => $("#copy-shopping").textContent = "Salin daftar", 1500); }
-    catch { $("#copy-shopping").textContent = "Gagal menyalin"; }
+    const text = "Shopping list — Pantry Phantom\n" + shopping.map(s => `${s.done ? "[x]" : "[ ]"} ${s.label}`).join("\n");
+    try { await navigator.clipboard.writeText(text); $("#copy-shopping").textContent = "Copied ✓"; setTimeout(() => $("#copy-shopping").textContent = "Copy list", 1500); }
+    catch { $("#copy-shopping").textContent = "Failed to copy"; }
   };
   $("#clear-shopping").onclick = () => { shopping = []; save(); renderShopping(); };
 
